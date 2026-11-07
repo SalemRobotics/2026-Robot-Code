@@ -22,9 +22,11 @@ public interface RollerIO extends IOLayer<RollerIO.RollerInputs> {
     public AngularVelocity leaderVelocity = RotationsPerSecond.zero();
     public Voltage leaderMotorVoltage = Volts.zero();
     public Current leaderStatorCurrent = Amps.zero();
+    public Current leaderSupplyCurrent = Amps.zero();
 
     public AngularVelocity followerVelocity = RotationsPerSecond.zero();
     public Voltage followerMotorVoltage = Volts.zero();
     public Current followerStatorCurrent = Amps.zero();
+    public Current followerSupplyCurrent = Amps.zero();
   }
 }

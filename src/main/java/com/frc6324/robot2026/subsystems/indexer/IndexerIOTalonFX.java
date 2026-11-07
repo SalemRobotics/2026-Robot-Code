@@ -22,15 +22,17 @@ public class IndexerIOTalonFX implements IndexerIO {
   private final StatusSignal<AngularVelocity> kickerVelocity = kicker.getVelocity();
   private final StatusSignal<Voltage> kickerVoltage = kicker.getMotorVoltage();
   private final StatusSignal<Current> kickerStatorCurrent = kicker.getStatorCurrent();
+  private final StatusSignal<Current> kickerSupplyCurrent = kicker.getSupplyCurrent();
   private final BaseStatusSignal[] kickerSignals = {
-    kickerVelocity, kickerVoltage, kickerStatorCurrent,
+    kickerVelocity, kickerVoltage, kickerStatorCurrent, kickerSupplyCurrent
   };
 
   private final StatusSignal<AngularVelocity> beltVelocity = belt.getVelocity();
   private final StatusSignal<Voltage> beltVoltage = belt.getMotorVoltage();
   private final StatusSignal<Current> beltStatorCurrent = belt.getStatorCurrent();
+  private final StatusSignal<Current> beltSupplyCurrent = belt.getSupplyCurrent();
   private final BaseStatusSignal[] beltSignals = {
-    beltVelocity, beltVoltage, beltStatorCurrent,
+    beltVelocity, beltVoltage, beltStatorCurrent, beltSupplyCurrent
   };
 
   public IndexerIOTalonFX() {
@@ -70,10 +72,12 @@ public class IndexerIOTalonFX implements IndexerIO {
     inputs.kickerVelocity = kickerVelocity.getValue();
     inputs.kickerMotorVoltage = kickerVoltage.getValue();
     inputs.kickerStatorCurrent = kickerStatorCurrent.getValue();
+    inputs.kickerSupplyCurrent = kickerSupplyCurrent.getValue();
 
     inputs.spinnerMotorConnected = BaseStatusSignal.isAllGood(beltSignals);
     inputs.spinnerVelocity = beltVelocity.getValue();
     inputs.spinnerMotorVoltage = beltVoltage.getValue();
     inputs.spinnerStatorCurrent = beltStatorCurrent.getValue();
+    inputs.spinnerSupplyCurrent = beltSupplyCurrent.getValue();
   }
 }

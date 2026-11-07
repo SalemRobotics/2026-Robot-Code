@@ -31,6 +31,7 @@ public class ModuleIOTalonFX implements ModuleIO {
   private final StatusSignal<Voltage> driveMotorVoltage;
   private final StatusSignal<Current> driveStatorCurrent;
   private final StatusSignal<Current> driveTorqueCurrent;
+  private final StatusSignal<Current> driveSupplyCurrent;
 
   private final StatusSignal<Angle> steerAbsolutePosition;
   private final StatusSignal<Angle> steerPosition;
@@ -112,6 +113,7 @@ public class ModuleIOTalonFX implements ModuleIO {
     driveMotorVoltage = driveTalon.getMotorVoltage();
     driveStatorCurrent = driveTalon.getStatorCurrent();
     driveTorqueCurrent = driveTalon.getTorqueCurrent();
+    driveSupplyCurrent = driveTalon.getSupplyCurrent();
 
     steerAbsolutePosition = cancoder.getAbsolutePosition();
     steerPosition = steerTalon.getPosition();
@@ -226,7 +228,8 @@ public class ModuleIOTalonFX implements ModuleIO {
                 driveVelocity,
                 driveMotorVoltage,
                 driveStatorCurrent,
-                driveTorqueCurrent)
+                driveTorqueCurrent,
+                driveSupplyCurrent)
             .isOK();
     inputs.steerMotorConnected =
         BaseStatusSignal.refreshAll(
@@ -245,6 +248,7 @@ public class ModuleIOTalonFX implements ModuleIO {
     inputs.driveMotorVoltage = driveMotorVoltage.getValue();
     inputs.driveStatorCurrent = driveStatorCurrent.getValue();
     inputs.driveTorqueCurrent = driveTorqueCurrent.getValue();
+    inputs.driveSupplyCurrent = driveSupplyCurrent.getValue();
 
     inputs.facing = new Rotation2d(steerPosition.getValue());
     inputs.steerVelocity = steerVelocity.getValue();

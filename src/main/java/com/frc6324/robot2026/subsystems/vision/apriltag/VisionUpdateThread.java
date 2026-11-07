@@ -1,7 +1,5 @@
 package com.frc6324.robot2026.subsystems.vision.apriltag;
 
-import static com.frc6324.robot2026.subsystems.vision.apriltag.AprilTagConstants.UPDATE_THREAD_FREQUENCY;
-
 import edu.wpi.first.wpilibj.Notifier;
 import java.util.ArrayList;
 import lombok.experimental.UtilityClass;
@@ -27,6 +25,8 @@ public final class VisionUpdateThread {
 
   /** Starts the vision thread. */
   static void start() {
-    updateThread.startPeriodic(UPDATE_THREAD_FREQUENCY);
+    // TODO: find why this breaks NT
+
+    // updateThread.startPeriodic(UPDATE_THREAD_FREQUENCY);
   }
 }

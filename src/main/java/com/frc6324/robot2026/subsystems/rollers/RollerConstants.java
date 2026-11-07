@@ -21,8 +21,10 @@ public final class RollerConstants {
       new TalonFXConfiguration()
           .withCurrentLimits(
               new CurrentLimitsConfigs()
-                  .withSupplyCurrentLimit(Amps.of(50))
-                  .withSupplyCurrentLimitEnable(true))
+                  .withSupplyCurrentLimit(Amps.of(40))
+                  .withSupplyCurrentLimitEnable(true)
+                  .withStatorCurrentLimit(Amps.of(80))
+                  .withStatorCurrentLimitEnable(true))
           .withSlot0(new Slot0Configs().withKP(5).withKD(0.001).withKS(1).withKV(1));
   public static final MotorAlignmentValue ROLLER_ALIGNMENT = MotorAlignmentValue.Opposed;
   public static final AngularVelocity ROLLER_SPIN_VELOCITY = RPM.of(6000);

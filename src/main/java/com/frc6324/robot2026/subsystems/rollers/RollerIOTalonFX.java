@@ -26,15 +26,17 @@ public class RollerIOTalonFX implements RollerIO {
   private final StatusSignal<AngularVelocity> leaderVelocity = leader.getVelocity();
   private final StatusSignal<Voltage> leaderMotorVoltage = leader.getMotorVoltage();
   private final StatusSignal<Current> leaderStatorCurrent = leader.getStatorCurrent();
+  private final StatusSignal<Current> leaderSupplyCurrent = leader.getSupplyCurrent();
   private final BaseStatusSignal[] leaderSignals = {
-    leaderVelocity, leaderMotorVoltage, leaderStatorCurrent
+    leaderVelocity, leaderMotorVoltage, leaderStatorCurrent, leaderSupplyCurrent
   };
 
   private final StatusSignal<AngularVelocity> followerVelocity = follower.getVelocity();
   private final StatusSignal<Voltage> followerMotorVoltage = follower.getMotorVoltage();
   private final StatusSignal<Current> followerStatorCurrent = follower.getStatorCurrent();
+  private final StatusSignal<Current> followerSupplyCurrent = follower.getSupplyCurrent();
   private final BaseStatusSignal[] followerSignals = {
-    followerVelocity, followerMotorVoltage, followerStatorCurrent,
+    followerVelocity, followerMotorVoltage, followerStatorCurrent, followerSupplyCurrent
   };
 
   private final StatusSignalCollection rollerSignals = new StatusSignalCollection();
@@ -92,9 +94,11 @@ public class RollerIOTalonFX implements RollerIO {
     inputs.leaderVelocity = leaderVelocity.getValue();
     inputs.leaderMotorVoltage = leaderMotorVoltage.getValue();
     inputs.leaderStatorCurrent = leaderStatorCurrent.getValue();
+    inputs.leaderSupplyCurrent = leaderSupplyCurrent.getValue();
 
     inputs.followerVelocity = followerVelocity.getValue();
     inputs.followerMotorVoltage = followerMotorVoltage.getValue();
     inputs.followerStatorCurrent = followerStatorCurrent.getValue();
+    inputs.followerSupplyCurrent = followerSupplyCurrent.getValue();
   }
 }

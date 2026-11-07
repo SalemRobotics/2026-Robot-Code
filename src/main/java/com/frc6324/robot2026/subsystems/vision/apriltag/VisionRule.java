@@ -28,9 +28,6 @@ public abstract class VisionRule {
   }
 
   public void logRejected() {
-    Logger.recordOutput(
-        logKey() + "/Rejected", estimationsRejected.toArray(VisionEstimation[]::new));
-
     Logger.recordOutput(logKey() + "/RejectedAny", estimationsRejected.size() > 0);
     estimationsRejected.clear();
   }
@@ -43,7 +40,7 @@ public abstract class VisionRule {
 
   /** Checks if the vision measurement has an acceptable ambiguity, given the number of tags. */
   public static class AmbiguityFilter extends VisionRule {
-    private static final double SINGLE_TAG_AMBIGUITY_THRESH = 0.25;
+    private static final double SINGLE_TAG_AMBIGUITY_THRESH = 0.15;
     private static final double MULTI_TAG_AMBIGUITY_THRESH = 0.4;
 
     public AmbiguityFilter() {
@@ -58,8 +55,10 @@ public abstract class VisionRule {
         // (which should be impossible to have)
         return false;
       } else if (estimation.numTagsUsed() == 1) {
+        Logger.recordOutput(logKey() + "/AcceptedAmbiguity", estimation.ambiguity());
         return estimation.ambiguity() < SINGLE_TAG_AMBIGUITY_THRESH;
       } else {
+        Logger.recordOutput(logKey() + "/AcceptedAmbiguity", estimation.ambiguity());
         return estimation.ambiguity() < MULTI_TAG_AMBIGUITY_THRESH;
       }
     }

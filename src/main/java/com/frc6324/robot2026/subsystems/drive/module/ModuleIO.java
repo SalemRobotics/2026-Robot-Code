@@ -19,6 +19,7 @@ public interface ModuleIO extends IOLayer<ModuleIO.ModuleInputs> {
     public Voltage driveMotorVoltage = Volts.zero();
     public Current driveStatorCurrent = Amps.zero();
     public Current driveTorqueCurrent = Amps.zero();
+    public Current driveSupplyCurrent = Amps.zero();
 
     public Angle steerAbsolutePosition = Rotations.zero();
     public Rotation2d facing = Rotation2d.kZero;

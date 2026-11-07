@@ -31,13 +31,13 @@ public interface IOLayer<Inputs> {
    *
    * <p>an example of proper usage looks like:
    *
-   * <pre>
+   * <pre style="padding: none; margin: none;">
    * {@code new ExampleSubsystem(IOLayer::replay)}
    * </pre>
    *
-   * <p>Use of this function is preferable to something like:
+   * Use of this function is preferable to something like:
    *
-   * <pre>
+   * <pre style="padding: none; margin: none;">
    * {@code new ExampleSubsystem(new ExampleIOLayer() {}) }
    * </pre>
    *

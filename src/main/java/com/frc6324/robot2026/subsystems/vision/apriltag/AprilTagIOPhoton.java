@@ -55,7 +55,7 @@ public class AprilTagIOPhoton implements AprilTagIO {
     this.cameraMatrix = camera.getCameraMatrix().orElse(null);
     this.distortionCoefficients = camera.getDistCoeffs().orElse(null);
 
-    VisionUpdateThread.addCallback(this::updateOdometry);
+    // VisionUpdateThread.addCallback(this::updateOdometry);
   }
 
   /** Helper constructor for sim to force the system to be initialized before the first camera */
@@ -227,6 +227,7 @@ public class AprilTagIOPhoton implements AprilTagIO {
     }
 
     inputs.connected = true;
+    updateOdometry();
 
     observationLock.lock();
     try {

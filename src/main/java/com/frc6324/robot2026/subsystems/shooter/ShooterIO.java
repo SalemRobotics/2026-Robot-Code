@@ -27,13 +27,16 @@ public interface ShooterIO extends IOLayer<ShooterIO.ShooterInputs> {
     public Angle hoodPosition = Rotations.zero();
     public Voltage hoodMotorVoltage = Volts.zero();
     public Current hoodStatorCurrent = Amps.zero();
+    public Current hoodSupplyCurrent = Amps.zero();
 
     public AngularVelocity acceleratorVelocity = RPM.zero();
     public Voltage acceleratorMotorVoltage = Volts.zero();
     public Current acceleratorStatorCurrent = Amps.zero();
+    public Current acceleratorSupplyCurrent = Amps.zero();
 
     public AngularVelocity drumVelocity = RPM.zero();
     public double[] drumMotorVoltages = {0, 0, 0, 0};
     public double[] drumStatorCurrents = {0, 0, 0, 0};
+    public double[] drumSupplyCurrents = {0, 0, 0, 0};
   }
 }

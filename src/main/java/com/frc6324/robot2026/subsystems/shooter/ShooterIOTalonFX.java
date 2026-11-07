@@ -23,10 +23,13 @@ public class ShooterIOTalonFX implements ShooterIO {
   private final StatusSignal<Voltage> acceleratorMotorVoltage = acceleratorTalon.getMotorVoltage();
   private final StatusSignal<Current> acceleratorStatorCurrent =
       acceleratorTalon.getStatorCurrent();
+  private final StatusSignal<Current> acceleratorSupplyCurrent =
+      acceleratorTalon.getSupplyCurrent();
 
   private final StatusSignal<AngularVelocity> drumVelocity = drumLeader.getVelocity();
   private final StatusSignal<Voltage> drumMotorVoltage = drumLeader.getMotorVoltage();
   private final StatusSignal<Current> drumStatorCurrent = drumLeader.getStatorCurrent();
+  private final StatusSignal<Current> drumSupplyCurrent = drumLeader.getSupplyCurrent();
 
   private final StatusSignalCollection[] followerSignalCollections =
       new StatusSignalCollection[drumFollowers.length];
@@ -34,6 +37,7 @@ public class ShooterIOTalonFX implements ShooterIO {
   private final StatusSignal<Angle> hoodPosition = hoodTalon.getPosition();
   private final StatusSignal<Voltage> hoodMotorVoltage = hoodTalon.getMotorVoltage();
   private final StatusSignal<Current> hoodStatorCurrent = hoodTalon.getStatorCurrent();
+  private final StatusSignal<Current> hoodSupplyCurrent = hoodTalon.getSupplyCurrent();
 
   private final PositionVoltage hoodRequest =
       new PositionVoltage(0)
@@ -78,7 +82,8 @@ public class ShooterIOTalonFX implements ShooterIO {
 
       drumFollowers[i] = talon;
       final StatusSignalCollection signals =
-          new StatusSignalCollection(talon.getMotorVoltage(), talon.getStatorCurrent());
+          new StatusSignalCollection(
+              talon.getMotorVoltage(), talon.getStatorCurrent(), talon.getSupplyCurrent());
       followerSignalCollections[i] = signals;
 
       signals.setUpdateFrequencyForAll(Hertz.of(100));
@@ -115,17 +120,24 @@ public class ShooterIOTalonFX implements ShooterIO {
   public void updateInputs(ShooterInputs inputs) {
     inputs.acceleratorConnected =
         BaseStatusSignal.refreshAll(
-                acceleratorVelocity, acceleratorMotorVoltage, acceleratorStatorCurrent)
+                acceleratorVelocity,
+                acceleratorMotorVoltage,
+                acceleratorStatorCurrent,
+                acceleratorSupplyCurrent)
             .isOK();
     inputs.acceleratorVelocity = acceleratorVelocity.getValue();
     inputs.acceleratorMotorVoltage = acceleratorMotorVoltage.getValue();
     inputs.acceleratorStatorCurrent = acceleratorStatorCurrent.getValue();
+    inputs.acceleratorSupplyCurrent = acceleratorSupplyCurrent.getValue();
 
     inputs.hoodConnected =
-        BaseStatusSignal.refreshAll(hoodPosition, hoodMotorVoltage, hoodStatorCurrent).isOK();
+        BaseStatusSignal.refreshAll(
+                hoodPosition, hoodMotorVoltage, hoodStatorCurrent, hoodSupplyCurrent)
+            .isOK();
     inputs.hoodPosition = hoodPosition.getValue();
     inputs.hoodMotorVoltage = hoodMotorVoltage.getValue();
     inputs.hoodStatorCurrent = hoodStatorCurrent.getValue();
+    inputs.hoodSupplyCurrent = hoodSupplyCurrent.getValue();
 
     inputs.drumMotorsConnected = new boolean[4];
 
@@ -134,6 +146,8 @@ public class ShooterIOTalonFX implements ShooterIO {
     inputs.drumVelocity = drumVelocity.getValue();
     inputs.drumMotorVoltages[0] = drumMotorVoltage.getValueAsDouble();
     inputs.drumStatorCurrents[0] = drumStatorCurrent.getValueAsDouble();
+    inputs.drumSupplyCurrents[0] = drumSupplyCurrent.getValueAsDouble();
+
     for (int i = 0; i < drumFollowers.length; i++) {
       final int motor = i + 1;
       final TalonFX talon = drumFollowers[i];
@@ -141,6 +155,7 @@ public class ShooterIOTalonFX implements ShooterIO {
       inputs.drumMotorsConnected[motor] = followerSignalCollections[i].refreshAll().isOK();
       inputs.drumMotorVoltages[motor] = talon.getMotorVoltage().getValueAsDouble();
       inputs.drumStatorCurrents[motor] = talon.getStatorCurrent().getValueAsDouble();
+      inputs.drumSupplyCurrents[motor] = talon.getSupplyCurrent().getValueAsDouble();
     }
   }
 }

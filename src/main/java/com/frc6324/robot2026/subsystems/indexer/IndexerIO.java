@@ -24,9 +24,11 @@ public interface IndexerIO extends IOLayer<IndexerIO.IndexerInputs> {
     public AngularVelocity spinnerVelocity = RadiansPerSecond.zero();
     public Voltage spinnerMotorVoltage = Volts.zero();
     public Current spinnerStatorCurrent = Amps.zero();
+    public Current spinnerSupplyCurrent = Amps.zero();
 
     public AngularVelocity kickerVelocity = RadiansPerSecond.zero();
     public Voltage kickerMotorVoltage = Volts.zero();
     public Current kickerStatorCurrent = Amps.zero();
+    public Current kickerSupplyCurrent = Amps.zero();
   }
 }

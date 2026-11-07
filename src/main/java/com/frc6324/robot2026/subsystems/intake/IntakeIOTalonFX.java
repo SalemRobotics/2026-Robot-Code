@@ -22,9 +22,10 @@ public class IntakeIOTalonFX implements IntakeIO {
   private final StatusSignal<AngularVelocity> deployVelocity = talon.getVelocity();
   private final StatusSignal<Voltage> deployMotorVoltage = talon.getMotorVoltage();
   private final StatusSignal<Current> deployStatorCurrent = talon.getStatorCurrent();
+  private final StatusSignal<Current> deploySupplyCurrent = talon.getSupplyCurrent();
 
   private final BaseStatusSignal[] signals = {
-    deployPosition, deployVelocity, deployMotorVoltage, deployStatorCurrent,
+    deployPosition, deployVelocity, deployMotorVoltage, deployStatorCurrent, deploySupplyCurrent
   };
 
   public IntakeIOTalonFX() {
@@ -59,5 +60,6 @@ public class IntakeIOTalonFX implements IntakeIO {
     inputs.motorVelocity = deployVelocity.getValue();
     inputs.motorVoltage = deployMotorVoltage.getValue();
     inputs.motorStatorCurrent = deployStatorCurrent.getValue();
+    inputs.motorSupplyCurrent = deploySupplyCurrent.getValue();
   }
 }

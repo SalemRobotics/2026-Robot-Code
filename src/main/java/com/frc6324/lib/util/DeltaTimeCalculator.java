@@ -21,7 +21,12 @@ import edu.wpi.first.units.measure.Time;
 import edu.wpi.first.wpilibj.RobotController;
 import org.jetbrains.annotations.NotNull;
 
-/** A utility class for calculating accurate time deltas. */
+/**
+ * A utility class for calculating accurate time deltas.
+ *
+ * <p>This class must only be used in I/O implementations. Usage outside of an I/O implementation
+ * will break in replay.
+ */
 public final class DeltaTimeCalculator {
   private double lastTimestamp = RobotController.getFPGATime() / 1e6;
 

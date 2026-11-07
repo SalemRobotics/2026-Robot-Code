@@ -22,5 +22,6 @@ public interface IntakeIO extends IOLayer<IntakeIO.IntakeInputs> {
     public AngularVelocity motorVelocity = RotationsPerSecond.zero();
     public Voltage motorVoltage = Volts.zero();
     public Current motorStatorCurrent = Amps.zero();
+    public Current motorSupplyCurrent = Amps.zero();
   }
 }
