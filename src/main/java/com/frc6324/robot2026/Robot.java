@@ -238,6 +238,8 @@ public class Robot extends LoggedRobot {
 
     // Set the thread to low priority to let other things run (such as NT)
     // Threads.setCurrentThreadPriority(false, 10);
+
+    robotContainer.periodic();
   }
 
   @Override

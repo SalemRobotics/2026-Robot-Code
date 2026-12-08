@@ -16,7 +16,9 @@
 package com.frc6324.robot2026;
 
 import static com.frc6324.robot2026.Constants.*;
+import static edu.wpi.first.units.Units.*;
 
+import com.frc6324.lib.io.NTTableLogger;
 import com.frc6324.lib.util.FieldConstants.LinesVertical;
 import com.frc6324.lib.util.IOLayer;
 import com.frc6324.lib.util.LoggedTracer;
@@ -26,7 +28,6 @@ import com.frc6324.robot2026.commands.AutoCommands.AllianceSide;
 import com.frc6324.robot2026.commands.DriveCommands;
 import com.frc6324.robot2026.commands.ShooterCommands;
 import com.frc6324.robot2026.commands.ShooterCommands.*;
-import com.frc6324.robot2026.subsystems.JetsonDiagnostics;
 import com.frc6324.robot2026.subsystems.drive.*;
 import com.frc6324.robot2026.subsystems.drive.DriveIO.DriveIOReplay;
 import com.frc6324.robot2026.subsystems.indexer.*;
@@ -57,7 +58,8 @@ public class RobotContainer {
   private final Rollers rollers;
   private final Shooter shooter;
   private final SwerveDrive drive;
-  private final JetsonDiagnostics jetson;
+
+  private NTTableLogger jetson = null;
 
   private final PowerDistribution pdh = new PowerDistribution();
   private final LoggedPowerDistribution loggedPDH =
@@ -107,7 +109,7 @@ public class RobotContainer {
         shooter = new Shooter(new ShooterIOTalonFX());
         LoggedTracer.record("Init/Shooter init");
 
-        jetson = null;
+        jetson = new NTTableLogger("/photonvision/jetson");
       }
       case SIM -> {
         LoggedTracer.reset();
@@ -321,5 +323,9 @@ public class RobotContainer {
 
   public Command getAutonomousCommand() {
     return autoChooser.get();
+  }
+
+  public void periodic() {
+    if (jetson != null) jetson.periodic();
   }
 }
